@@ -1,15 +1,37 @@
 {
   "name": "use-images-tracker",
-  "version": "1.1.0",
-  "description": "React Hook to Check if images inside tracked element/component is loaded.",
+  "version": "2.0.0",
+  "description": "React Hook to track whether every image inside an element has loaded, with automatic DOM observation and safe failure reporting.",
   "homepage": "https://github.com/HBI-Developer/use-images-tracker",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "sideEffects": false,
   "files": [
     "dist"
   ],
+  "packageManager": "pnpm@10.20.0",
   "scripts": {
-    "build": "tsc",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build",
     "prepare": "npm run build"
   },
   "peerDependencies": {
@@ -24,14 +46,25 @@
     "track images",
     "images loaded",
     "is loaded",
-    "is images loaded"
+    "is images loaded",
+    "image preload"
   ],
   "author": "HBI Developer",
   "license": "MIT",
-  "type": "module",
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "typescript": "^5.9.3"
+    "@playwright/test": "1.66.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   },
   "repository": {
     "type": "git",

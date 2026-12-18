@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: ["18", "19"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Pin React ${{ matrix.react }} runtime and types
+        if: matrix.react == '18'
+        run: pnpm add -D react@18 react-dom@18 @types/react@18 @types/react-dom@18
+
+      - run: pnpm run typecheck
+      - run: pnpm test
+      - run: pnpm run build
